@@ -41,3 +41,9 @@ app-example
 # generated native folders
 /ios
 /android
+
+# Отчёты и генератор отчётов (не выгружаются на GitHub)
+*.docx
+generate_report.py
+__pycache__/
+*.py[cod]

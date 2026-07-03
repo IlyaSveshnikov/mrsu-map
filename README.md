@@ -1,50 +1,131 @@
-# Welcome to your Expo app 👋
+# MRSU Map
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Кросс-платформенное мобильное приложение для интерактивной навигации по корпусам и аудиториям **МГУ им. Н. П. Огарёва**. Приложение отображает интерактивные поэтажные планы корпуса №1 (9 этажей) с возможностью масштабирования, перемещения и поиска аудитории по номеру — полностью в автономном режиме, без доступа к сети Интернет.
 
-## Get started
+Проект выполнен как курсовая работа по направлению 09.03.04 «Программная инженерия».
 
-1. Install dependencies
+## Возможности
+
+- 🗺️ **Интерактивные поэтажные планы** — 9 этажей корпуса №1 в виде векторной графики SVG с плавным масштабированием (pinch-to-zoom) и перемещением (pan).
+- 🔍 **Поиск аудитории по номеру** — введённая аудитория подсвечивается на плане и отмечается анимированной стрелкой-указателем. Размечено свыше 230 аудиторий, включая номера с буквенным и дробным индексом (например, `228a`, `412/4`).
+- 🔀 **Переключение этажей** — быстрый переход между этажами через компактный переключатель.
+- 📖 **Экран условных обозначений** — расшифровка символов, применяемых на планах (санузлы, лестницы, лифты, буфет и др.).
+- 🔄 **Автоматическая смена ориентации** — интерфейс адаптируется под портретный и альбомный режим.
+- 📴 **Офлайн-режим** — планы встроены в приложение, сетевые запросы не выполняются.
+
+## Скриншоты
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/start_page.PNG" width="230" alt="Экран приветствия"><br>
+      <sub>Экран приветствия</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/floor.PNG" width="230" alt="Основной экран карты"><br>
+      <sub>Основной экран карты (1 этаж)</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/nav_page.PNG" width="230" alt="Поиск аудитории"><br>
+      <sub>Поиск аудитории по номеру</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/nav_demo_1.PNG" width="230" alt="Результат поиска на плане"><br>
+      <sub>Найденная аудитория подсвечена</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/nav_demo_2.PNG" width="230" alt="Приближение к аудитории"><br>
+      <sub>Масштабирование плана</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/signs.PNG" width="230" alt="Условные обозначения"><br>
+      <sub>Условные обозначения</sub>
+    </td>
+  </tr>
+</table>
+
+## Технологический стек
+
+| Технология | Назначение |
+| --- | --- |
+| **React Native 0.81.5** (New Architecture / Fabric) | Кросс-платформенный UI |
+| **Expo SDK 54** | Инструменты сборки и запуска |
+| **TypeScript 5.9** (strict) | Статическая типизация |
+| **Expo Router 6** | Файловая маршрутизация экранов |
+| **react-native-webview 13.15** | Рендеринг SVG-планов и обработка жестов |
+| **SVG (W3C)** | Хранение поэтажных планов |
+
+## Структура проекта
+
+```
+app/                    # Экраны (файловая маршрутизация Expo Router)
+  _layout.tsx           #   Корневой макет (Stack Navigator)
+  index.tsx             #   Экран приветствия
+  map.tsx               #   Основной экран карты (план + управление)
+  corps.tsx             #   Список корпусов (в разработке)
+  legends.tsx           #   Условные обозначения
+  navigation_page.tsx   #   Экран навигации/поиска
+components/             # Переиспользуемые компоненты
+  addressBar.tsx        #   Адресная строка текущего корпуса
+  floorsSwitcher.tsx    #   Переключатель этажей
+  searchBar.tsx         #   Кнопки нижней панели управления
+data/                   # Данные приложения
+  floors.ts             #   SVG-планы этажей (встроены как template literals)
+  buildings.json        #   Справочник корпусов
+  rooms.ts              #   Данные аудиторий
+assets/
+  floors/               #   Исходные SVG-планы (floor1..floor9.svg)
+  signs/                #   Иконки условных обозначений
+  images/               #   Логотипы и иконки приложения
+scripts/
+  sync-floors.js        #   Синхронизация SVG из assets/floors в data/floors.ts
+```
+
+## Запуск
+
+Требуется установленный [Node.js](https://nodejs.org) и [Expo Go](https://expo.dev/go) на устройстве (либо эмулятор Android / симулятор iOS).
+
+1. Установить зависимости:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Запустить сервер разработки:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Открыть приложение:
+   - отсканировать QR-код камерой (iOS) или из **Expo Go** (Android);
+   - либо нажать `a` для Android-эмулятора / `i` для iOS-симулятора.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Работа с планами этажей
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Планы этажей редактируются в исходных SVG-файлах `assets/floors/floorN.svg`. Каждой аудитории присваивается атрибут `id`, равный её номеру (например, `<g id="201">`), что обеспечивает поиск и подсветку.
 
-## Get a fresh project
-
-When you're ready, run:
+После изменения SVG синхронизируйте планы в код приложения:
 
 ```bash
-npm run reset-project
+npm run sync-floors
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Скрипт переносит содержимое `assets/floors/floorN.svg` в строковые константы внутри `data/floors.ts`.
 
-## Learn more
+## Скрипты
 
-To learn more about developing your project with Expo, look at the following resources:
+| Команда | Действие |
+| --- | --- |
+| `npm start` | Запуск сервера разработки Expo |
+| `npm run android` | Сборка и запуск на Android |
+| `npm run ios` | Сборка и запуск на iOS |
+| `npm run web` | Запуск веб-версии |
+| `npm run lint` | Проверка кода ESLint |
+| `npm run sync-floors` | Синхронизация SVG-планов в `data/floors.ts` |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Автор
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+**Свешников Илья Константинович**, ФГБОУ ВО «МГУ им. Н. П. Огарёва», факультет математики и информационных технологий.
